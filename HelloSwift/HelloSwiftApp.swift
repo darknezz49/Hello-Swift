@@ -1,11 +1,5 @@
-//
-//  HelloSwiftApp.swift
-//  HelloSwift
-//
-//  Created by 吉天翔 on 2026/4/26.
-//
-
 import SwiftUI
+import SwiftData
 
 @main
 struct HelloSwiftApp: App {
@@ -13,5 +7,6 @@ struct HelloSwiftApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: GuiWuItem.self)
     }
 }

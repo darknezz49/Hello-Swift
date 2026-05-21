@@ -1,21 +1,32 @@
-//
-//  ContentView.swift
-//  HelloSwift
-//
-//  Created by 吉天翔 on 2026/4/26.
-//
-
 import SwiftUI
+import SwiftData
 
 struct ContentView: View {
+    @State private var path = NavigationPath()
+    @Query private var items: [GuiWuItem]
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            NavigationStack(path: $path) {
+                HomeScreen(path: $path)
+                    .navigationDestination(for: String.self) { dest in
+                        if dest == "add" {
+                            AddEditScreen(path: $path, itemToEdit: nil)
+                        } else {
+                            let item = items.first { $0.id == dest }
+                            AddEditScreen(path: $path, itemToEdit: item)
+                        }
+                    }
+            }
+            .tabItem {
+                Label("首页", systemImage: "house")
+            }
+
+            StatScreen(items: items)
+                .tabItem {
+                    Label("统计", systemImage: "chart.pie")
+                }
         }
-        .padding()
     }
 }
 
